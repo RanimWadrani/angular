@@ -1,1 +1,61 @@
-<p>detail-conf works!</p>
+
+<div class="container mt-5">
+
+  <!-- Si la conférence existe -->
+  <div class="conference-card" *ngIf="conference as conf">
+
+    <!-- Image -->
+    <img [src]="conf.picture"
+         [alt]="conf.title"
+         class="conference-image">
+
+    <!-- Header -->
+    <div class="conference-header">
+      <h2>{{ conf.title }}</h2>
+      <span class="badge">Conférence</span>
+    </div>
+
+    <!-- Informations -->
+    <div class="conference-body">
+
+      <p><strong>ID :</strong> {{ conf.id }}</p>
+
+      <p><strong>Description :</strong></p>
+      <p>{{ conf.description }}</p>
+
+      <p><strong>Date :</strong> {{ conf.date }}</p>
+
+      <p><strong>Nombre maximum de places :</strong>
+        {{ conf.nbrMax }}
+      </p>
+
+      <p><strong>Nombre de réservations :</strong>
+        {{ conf.nbrReservation }}
+      </p>
+
+      <p><strong>Places restantes :</strong>
+        {{ conf.nbrMax - conf.nbrReservation }}
+      </p>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="conference-footer">
+      <button class="btn-back" routerLink="/list">
+        Retour à la liste
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Si la conférence n'existe pas -->
+  <div class="not-found" *ngIf="!conference">
+    <h3>Conférence introuvable !</h3>
+    <p>Aucune conférence ne correspond à cet identifiant.</p>
+
+    <button class="btn-back" routerLink="/list">
+      Retour
+    </button>
+  </div>
+
+</div>
