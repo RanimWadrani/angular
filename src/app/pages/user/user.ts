@@ -8,7 +8,7 @@ import { Indiv } from '../../model/indiv';
   templateUrl: './user.html',
   styleUrl: './user.css',
 })
-export class User implements OnInit {
+export class User {
   list: Indiv[] = [];
 
   ngOnInit() {
