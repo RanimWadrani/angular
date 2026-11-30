@@ -1,16 +1,17 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { UpperCasePipe } from '@angular/common';
+import { CommonModule, UpperCasePipe } from '@angular/common';
 import { Conference } from '../../model/conference';
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule, UpperCasePipe],
+  imports: [FormsModule, UpperCasePipe,CommonModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
   list: Conference[] = [];
+searchTitle: string = '';
 
   constructor() {}
 
@@ -35,7 +36,7 @@ export class Home {
     ];
   }
 
-  searchTitle: string = '';
+  
 
   participate(conf: Conference) {
     conf.nbrReservation++;
