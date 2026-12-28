@@ -1,0 +1,22 @@
+<form [formGroup]="oform">
+    <div>
+        <label >Name</label>
+        <input type="text"  class="form-control" formControlName="fname">
+    </div>
+    @if(oform.controls['fname'].touched){
+        @if(oform.controls['fname'].hasError('required')){
+            
+    <div class="alert alert-danger" 
+          >this is a required field</div> }
+
+    @else if (oform.controls['fname'].hasError('minlength')){
+
+    <div class="alert alert-danger"
+    >this field must be at least 3 characters</div> }}
+    /div>
+        
+    <br>
+    <button  type="Submit" class="btn btn-primary"
+    [disabled]="oform.invalid" >save</button>
+</form>
+
