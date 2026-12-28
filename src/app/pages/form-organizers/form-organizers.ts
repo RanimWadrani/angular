@@ -11,8 +11,12 @@ import { ReactiveFormsModule, FormControl, Validators} from '@angular/forms';
 })
 export class FormOrganizers {
   oform:FormGroup=new FormGroup({
-    fname: new FormControl('test',[Validators.required,Validators.minLength(3)]),
-    email: new FormControl(''),
-    phone: new FormControl('')
+    fname: new FormControl('',[Validators.required,Validators.minLength(3)]),
+    email: new FormControl('',[Validators.required,Validators.email]),
+    	university: new FormControl('',[Validators.required,Validators.minLength(3)]),
+     picture : new FormControl('',[Validators.required])
   })
+  onSubmit() {
+  console.log(this.oform.value);
+}
 }

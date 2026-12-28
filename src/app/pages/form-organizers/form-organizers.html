@@ -1,22 +1,65 @@
-<form [formGroup]="oform">
-    <div>
-        <label >Name</label>
-        <input type="text"  class="form-control" formControlName="fname">
-    </div>
-    @if(oform.controls['fname'].touched){
-        @if(oform.controls['fname'].hasError('required')){
-            
-    <div class="alert alert-danger" 
-          >this is a required field</div> }
+<form [formGroup]="oform" (ngSubmit)="onSubmit()" class="container mt-4" novalidate>
 
-    @else if (oform.controls['fname'].hasError('minlength')){
+  <div class="mb-3">
+    <label for="fname" class="form-label">Name</label>
+    <input type="text" id="fname" class="form-control" formControlName="fname"
+           placeholder="Your name"
+           [class.is-invalid]="oform.controls['fname'].touched && oform.controls['fname'].invalid">
 
-    <div class="alert alert-danger"
-    >this field must be at least 3 characters</div> }}
-    /div>
-        
-    <br>
-    <button  type="Submit" class="btn btn-primary"
-    [disabled]="oform.invalid" >save</button>
+    @if (oform.controls['fname'].touched) {
+      @if (oform.controls['fname'].hasError('required')) {
+        <div class="alert alert-danger mt-2">This field is required</div>
+      } @else if (oform.controls['fname'].hasError('minlength')) {
+        <div class="alert alert-danger mt-2">This field must be at least 3 characters</div>
+      }
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" id="email" class="form-control" formControlName="email"
+           placeholder="name@example.com"
+           [class.is-invalid]="oform.controls['email'].touched && oform.controls['email'].invalid">
+
+    @if (oform.controls['email'].touched) {
+      @if (oform.controls['email'].hasError('required')) {
+        <div class="alert alert-danger mt-2">This field is required</div>
+      } @else if (oform.controls['email'].hasError('email')) {
+        <div class="alert alert-danger mt-2">Please respect the email format</div>
+      }
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="university" class="form-label">University</label>
+    <input type="text" id="university" class="form-control" formControlName="university"
+           placeholder="Your university"
+           [class.is-invalid]="oform.controls['university'].touched && oform.controls['university'].invalid">
+
+    @if (oform.controls['university'].touched) {
+      @if (oform.controls['university'].hasError('required')) {
+        <div class="alert alert-danger mt-2">This field is required</div>
+      } @else if (oform.controls['university'].hasError('minlength')) {
+        <div class="alert alert-danger mt-2">This field must be at least 3 characters</div>
+      }
+    }
+  </div>
+
+    <div class="mb-3">
+    <label for="picture" class="form-label">Picture</label>
+    <input type="text" id="picture" class="form-control" formControlName="picture"
+           placeholder="https://example.com/photo.jpg"
+           [class.is-invalid]="oform.controls['picture'].touched && oform.controls['picture'].invalid">
+
+    @if (oform.controls['picture'].touched && oform.controls['picture'].hasError('required')) {
+      <div class="alert alert-danger mt-2">This field is required</div>
+    }
+
+    @if (oform.controls['picture'].value) {
+      <img [src]="oform.controls['picture'].value" alt="Picture preview"
+           class="img-thumbnail mt-2" width="150">
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="oform.invalid">Save</button>
 </form>
-
